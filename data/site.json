@@ -1,6 +1,14 @@
 {
   "pronos": [
     {
+      "date": "20/12/2026",
+      "competition": "Liga",
+      "match": "FC Barcelone – Real Sociedad",
+      "choix": "Victoire Barcelone",
+      "cote": "",
+      "analyse": "Le Barça est leader avec 8 points d'avance et sort d'un 6-0 à Málaga. Au Camp Nou, il a gagné ses 8 matchs de Liga avec 34 buts marqués. La Real Sociedad est moyenne à l'extérieur : 4 victoires, 1 nul, 3 défaites."
+    },
+    {
       "date": "19/12/2026",
       "competition": "Premier League",
       "match": "Liverpool – Tottenham",
