@@ -7,7 +7,7 @@ var CONFIG = {
   googleId: "",      // ID Google Tag Manager (GTM-XXXXXXX) – à remplir à l'étape 7
   banniereOrdi: "/img/banniere-ordi.gif",
   banniereMobile: "/img/banniere-mobile.gif",
-  whatsapp: ""       // lien de la chaîne WhatsApp (vide = boutons cachés)
+  whatsapp: "https://whatsapp.com/channel/0029Vb8ndj9GufIrQJ6QW42e"  // lien de la chaîne WhatsApp (vide = boutons cachés)
 };
 /* ========================================================= */
 
