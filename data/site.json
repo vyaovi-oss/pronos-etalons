@@ -1,0 +1,13 @@
+{
+  "pronos": [],
+  "etalons": [
+    { "date": "Mars 2027", "match": "Burkina Faso – Centrafrique", "competition": "Élim. CAN 2027 – J6", "lieu": "", "score": "" },
+    { "date": "24/03/2027", "match": "Bénin – Burkina Faso", "competition": "Élim. CAN 2027 – J5", "lieu": "Bénin", "score": "" },
+    { "date": "17/11/2026", "match": "Mauritanie – Burkina Faso", "competition": "Élim. CAN 2027 – J4", "lieu": "Nouakchott", "score": "1-3" },
+    { "date": "13/11/2026", "match": "Burkina Faso – Mauritanie", "competition": "Élim. CAN 2027 – J3", "lieu": "Ouagadougou (stade du 4-Août)", "score": "1-0" },
+    { "date": "28/09/2026", "match": "Centrafrique – Burkina Faso", "competition": "Élim. CAN 2027 – J2", "lieu": "Casablanca", "score": "0-1" },
+    { "date": "25/09/2026", "match": "Burkina Faso – Bénin", "competition": "Élim. CAN 2027 – J1", "lieu": "Ouagadougou (stade du 4-Août)", "score": "1-1" }
+  ],
+  "expatries": [],
+  "fasofoot": []
+}

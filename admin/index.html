@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tableau de bord – Pronos Étalons</title>
+<style>
+ :root{--rouge:#d21034;--vert:#009e49;--or:#fcd116;--encre:#16201a}
+ *{box-sizing:border-box}
+ body{margin:0;font:15px/1.5 system-ui,"Segoe UI",Arial,sans-serif;background:#f4f2ea;color:var(--encre)}
+ header{background:linear-gradient(170deg,var(--rouge) 0 55%,var(--vert) 55%);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+ header b{color:var(--or)} header a{color:#fff}
+ .cadre{max-width:920px;margin:0 auto;padding:20px}
+ .panneau{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;border:1px solid #e3dfd2}
+ .menu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+ .menu button{border:2px solid var(--encre);background:#fff;padding:7px 14px;border-radius:20px;cursor:pointer;font-weight:600}
+ .menu button.on{background:var(--encre);color:var(--or)}
+ label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+ input,textarea{width:100%;padding:9px;border:1px solid #cfcab9;border-radius:8px;font:inherit}
+ textarea{min-height:80px}
+ .deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+ .b{border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+ .b-vert{background:var(--vert);color:#fff}.b-or{background:var(--or);color:var(--encre);font-size:16px;padding:12px 22px}
+ .b-mini{padding:4px 10px;font-size:12px}.b-sup{background:var(--rouge);color:#fff}.b-gris{background:#6b7280;color:#fff}
+ .ligne{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:8px 0;font-size:14px}
+ .ligne span:last-child{display:flex;gap:4px;flex-shrink:0}
+ .ok{color:#0a7a3b}.ko{color:var(--rouge)}
+ small{color:#6b7280}
+</style>
+</head>
+<body>
+<header><span>★ Tableau de bord <b>Pronos Étalons</b></span><a href="/">Voir le site →</a></header>
+<div class="cadre">
+
+ <div class="panneau">
+  <label for="jeton">Clé GitHub</label>
+  <input id="jeton" type="password" placeholder="github_pat_..." autocomplete="off">
+  <small>Enregistrée seulement dans ce navigateur. Elle doit avoir accès uniquement au dépôt pronos-etalons.</small><br><br>
+  <button class="b b-vert" id="connexion">Se connecter</button>
+  <div id="msg1"></div>
+ </div>
+
+ <div id="zone" hidden>
+  <div class="menu" id="menu"></div>
+  <div class="panneau"><h3 id="titre" style="margin-top:0"></h3><form id="formulaire"></form></div>
+  <div class="panneau"><h3 style="margin-top:0">Déjà en ligne (ou en attente)</h3><div id="liste"></div></div>
+  <div class="panneau" style="text-align:center">
+   <button class="b b-or" id="publier">📤 Mettre en ligne</button>
+   <div id="msg2"></div>
+   <small>Le site affiche les changements environ 1 minute après.</small>
+  </div>
+ </div>
+</div>
+
+<script>
+var DEPOT = "vyaovi-oss/pronos-etalons";
+var FICHIER = "data/site.json";
+
+var RUBRIQUES = {
+ pronos: { nom: "Pronos", resume: function(x){ return x.date+" · "+x.match+" → "+x.choix; }, champs: [
+   ["date","Date (ex : 21/12/2026)"],["competition","Compétition (ex : Premier League)"],
+   ["match","Match (ex : Arsenal – Chelsea)"],["choix","Ton choix (ex : Victoire Arsenal)"],
+   ["cote","Cote (facultatif, ex : 1.75)",1],["analyse","Pourquoi ce choix (2 ou 3 phrases)","long"] ] },
+ etalons: { nom: "Matchs des Étalons", resume: function(x){ return x.date+" · "+x.match+(x.score?" ("+x.score+")":" (à venir)"); }, champs: [
+   ["date","Date"],["match","Affiche (ex : Burkina Faso – Bénin)"],["competition","Compétition"],
+   ["lieu","Lieu (facultatif)",1],["score","Score (vide si pas encore joué)",1] ] },
+ expatries: { nom: "Étalons à l'étranger", resume: function(x){ return x.joueur+" · "+x.club; }, champs: [
+   ["joueur","Joueur"],["club","Club"],["pays","Pays du championnat"],["nouvelle","Dernière nouvelle (ex : titulaire, 1 passe)","long"] ] },
+ fasofoot: { nom: "Fasofoot", resume: function(x){ return "J"+x.journee+" · "+x.match+" "+x.score; }, champs: [
+   ["journee","Journée (ex : 10)"],["match","Rencontre (ex : Rahimo FC – USFA)"],["score","Score (ex : 1-0)"] ] }
+};
+
+var data = null, sha = null, rub = "pronos", nonPublie = false;
+var jeton = document.getElementById("jeton");
+try { jeton.value = localStorage.getItem("cle_etalons") || ""; } catch(e){}
+
+function msg(id,t,ok){ var e=document.getElementById(id); e.className = ok?"ok":"ko"; e.textContent = t; }
+function versB64(s){ return btoa(unescape(encodeURIComponent(s))); }
+function deB64(s){ return decodeURIComponent(escape(atob(s.replace(/\n/g,"")))); }
+function sur(s){ return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function github(methode, corps){
+ return fetch("https://api.github.com/repos/"+DEPOT+"/contents/"+FICHIER, {
+  method: methode, cache: "no-store",
+  headers: { "Authorization": "Bearer "+jeton.value.trim(), "Accept": "application/vnd.github+json" },
+  body: corps ? JSON.stringify(corps) : undefined
+ }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.message||r.status); return j; }); });
+}
+
+document.getElementById("connexion").onclick = function(){
+ if (!jeton.value.trim()) return msg("msg1","Colle d'abord ta clé GitHub.",false);
+ try { localStorage.setItem("cle_etalons", jeton.value.trim()); } catch(e){}
+ msg("msg1","Connexion…",true);
+ github("GET").then(function(j){
+  sha = j.sha; data = JSON.parse(deB64(j.content));
+  Object.keys(RUBRIQUES).forEach(function(k){ if(!Array.isArray(data[k])) data[k]=[]; });
+  msg("msg1","Connecté ✓",true);
+  document.getElementById("zone").hidden = false;
+  menu(); afficher();
+ }).catch(function(e){ msg("msg1","Erreur : "+e.message+" (vérifie la clé et le dépôt)",false); });
+};
+
+function menu(){
+ var z = document.getElementById("menu");
+ z.innerHTML = Object.keys(RUBRIQUES).map(function(k){
+  return '<button data-k="'+k+'" class="'+(k===rub?"on":"")+'">'+RUBRIQUES[k].nom+' ('+data[k].length+')</button>';
+ }).join("");
+ Array.prototype.forEach.call(z.querySelectorAll("button"), function(b){
+  b.onclick = function(){ rub = b.dataset.k; menu(); afficher(); };
+ });
+}
+
+function afficher(){
+ var r = RUBRIQUES[rub];
+ document.getElementById("titre").textContent = "Ajouter : " + r.nom;
+ var f = document.getElementById("formulaire");
+ f.innerHTML = '<div class="deux">' + r.champs.map(function(c){
+  var champ = c[2]==="long" ? '<textarea name="'+c[0]+'"></textarea>' : '<input name="'+c[0]+'">';
+  return '<div style="'+(c[2]==="long"?"grid-column:1/-1":"")+'"><label>'+c[1]+'</label>'+champ+'</div>';
+ }).join("") + '</div><br><button class="b b-vert" type="submit">➕ Ajouter en tête de liste</button>';
+ f.onsubmit = function(ev){
+  ev.preventDefault();
+  var o = {}, manque = false;
+  r.champs.forEach(function(c){
+   o[c[0]] = f.elements[c[0]].value.trim();
+   if (!o[c[0]] && c[2] !== 1) manque = true;
+  });
+  if (manque) return alert("Remplis tous les champs obligatoires.");
+  data[rub].unshift(o); nonPublie = true;
+  menu(); afficher();
+  msg("msg2","Ajouté. Clique sur « Mettre en ligne » pour publier.",true);
+ };
+ var l = document.getElementById("liste"), items = data[rub];
+ l.innerHTML = items.length ? items.map(function(x,i){
+  return '<div class="ligne"><span>'+sur(r.resume(x))+'</span><span>'+
+   (i>0?'<button class="b b-mini b-gris" data-monte="'+i+'">↑</button>':'')+
+   '<button class="b b-mini b-sup" data-sup="'+i+'">Supprimer</button></span></div>';
+ }).join("") : "<small>Rien pour l'instant.</small>";
+ Array.prototype.forEach.call(l.querySelectorAll("[data-sup]"), function(b){
+  b.onclick = function(){ if(confirm("Supprimer cette ligne ?")){ items.splice(+b.dataset.sup,1); nonPublie=true; menu(); afficher(); } };
+ });
+ Array.prototype.forEach.call(l.querySelectorAll("[data-monte]"), function(b){
+  b.onclick = function(){ var i=+b.dataset.monte, t=items[i]; items[i]=items[i-1]; items[i-1]=t; nonPublie=true; afficher(); };
+ });
+}
+
+document.getElementById("publier").onclick = function(){
+ msg("msg2","Publication…",true);
+ github("PUT", { message: "Mise à jour depuis le tableau de bord", content: versB64(JSON.stringify(data,null,2)), sha: sha })
+  .then(function(j){ sha = j.content.sha; nonPublie = false; msg("msg2","En ligne ✓ Le site sera à jour dans environ 1 minute.",true); })
+  .catch(function(e){ msg("msg2","Erreur : "+e.message,false); });
+};
+window.addEventListener("beforeunload", function(e){ if(nonPublie){ e.preventDefault(); e.returnValue=""; } });
+</script>
+</body>
+</html>
