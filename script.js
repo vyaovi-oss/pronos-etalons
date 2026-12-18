@@ -4,7 +4,7 @@
 var CONFIG = {
   code: "FAPRONO",   // code promo 1xBet (à remplacer par le code Burkina quand il sera créé)
   lien: "https://2uxnecd9-ej7lb.com/L?tag=d_6516686m_97c_&site=6516686&ad=97",  // lien affilié dédié à pronos-etalons.pro
-  googleId: "",      // ID Google Tag Manager (GTM-XXXXXXX) – à remplir à l'étape 7
+  googleId: "GTM-P7NJ2ZBX",      // balise Google (Analytics) de pronos-etalons.pro
   banniereOrdi: "/img/banniere-ordi.gif",
   banniereMobile: "/img/banniere-mobile.gif",
   whatsapp: "https://whatsapp.com/channel/0029Vb8ndj9GufIrQJ6QW42e"  // lien de la chaîne WhatsApp (vide = boutons cachés)
