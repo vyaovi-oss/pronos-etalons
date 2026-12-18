@@ -1,6 +1,14 @@
 {
   "pronos": [
     {
+      "date": "19/12/2026",
+      "competition": "Premier League",
+      "match": "Liverpool – Tottenham",
+      "choix": "Liverpool ou match nul",
+      "cote": "",
+      "analyse": "Liverpool a pris 26 points en 15 matchs et reste solide à Anfield, malgré une forme irrégulière. Tottenham n'a plus gagné depuis trois matchs et vient de perdre 2-0 à Hull. La double chance limite le risque."
+    },
+    {
       "date": "20/12/2026",
       "competition": "Liga",
       "match": "Deportivo La Corogne – Real Madrid",
@@ -15,14 +23,6 @@
       "choix": "Victoire Barcelone",
       "cote": "",
       "analyse": "Le Barça est leader avec 8 points d'avance et sort d'un 6-0 à Málaga. Au Camp Nou, il a gagné ses 8 matchs de Liga avec 34 buts marqués. La Real Sociedad est moyenne à l'extérieur : 4 victoires, 1 nul, 3 défaites."
-    },
-    {
-      "date": "19/12/2026",
-      "competition": "Premier League",
-      "match": "Liverpool – Tottenham",
-      "choix": "Liverpool ou match nul",
-      "cote": "",
-      "analyse": "Liverpool a pris 26 points en 15 matchs et reste solide à Anfield, malgré une forme irrégulière. Tottenham n'a plus gagné depuis trois matchs et vient de perdre 2-0 à Hull. La double chance limite le risque."
     }
   ],
   "etalons": [
@@ -69,6 +69,157 @@
       "score": "1-1"
     }
   ],
-  "expatries": [],
+  "expatries": [
+    {
+      "joueur": "Edmond Tapsoba",
+      "club": "Bayer Leverkusen",
+      "pays": "Allemagne",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Dango Ouattara",
+      "club": "Brentford",
+      "pays": "Angleterre",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Nasser Djiga",
+      "club": "Wolverhampton",
+      "pays": "Angleterre",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Issa Kaboré",
+      "club": "Wrexham",
+      "pays": "Pays de Galles (championnat anglais)",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Lassina Traoré",
+      "club": "Shakhtar Donetsk",
+      "pays": "Ukraine",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Aboubacar Sidiki Camara",
+      "club": "FC Salzbourg",
+      "pays": "Autriche",
+      "nouvelle": "Buteur contre la Centrafrique (0-1) pour sa 1re sélection, le 28/09/2026"
+    },
+    {
+      "joueur": "Elohim Kaboré",
+      "club": "SK Beveren",
+      "pays": "Belgique",
+      "nouvelle": "Buteur dans le temps additionnel contre la Mauritanie (1-0), le 13/11/2026"
+    },
+    {
+      "joueur": "Hervé Koffi",
+      "club": "Union Saint-Gilloise",
+      "pays": "Belgique",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Cyriaque Irié",
+      "club": "SC Fribourg",
+      "pays": "Allemagne",
+      "nouvelle": "De retour en sélection en novembre 2026"
+    },
+    {
+      "joueur": "Issoufou Dayo",
+      "club": "Wydad AC",
+      "pays": "Maroc",
+      "nouvelle": "De retour en sélection en novembre 2026"
+    },
+    {
+      "joueur": "Ismahila Ouédraogo",
+      "club": "Odense",
+      "pays": "Danemark",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Mohamed Zougrana",
+      "club": "MC Alger",
+      "pays": "Algérie",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Lohan Doucet",
+      "club": "Vitória Guimarães",
+      "pays": "Portugal",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Sacha Banse",
+      "club": "Greuther Fürth",
+      "pays": "Allemagne",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Josué Tiendrébéogo",
+      "club": "FK IMT Belgrade",
+      "pays": "Serbie",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Rachid Kouda",
+      "club": "Mantova",
+      "pays": "Italie",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Georgi Minoungou",
+      "club": "Colorado Rapids",
+      "pays": "États-Unis",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Ousséni Bouda",
+      "club": "San Jose",
+      "pays": "États-Unis",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Abdoul Fessal Tapsoba",
+      "club": "Radomiak",
+      "pays": "Pologne",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Arsène Kouassi",
+      "club": "FC Lorient",
+      "pays": "France",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Arthur Zagré",
+      "club": "FC Utrecht",
+      "pays": "Pays-Bas",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Mamoutou Ouédraogo",
+      "club": "FC Sheriff",
+      "pays": "Moldavie",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Rachide Gnanou",
+      "club": "IF Gnistan",
+      "pays": "Finlande",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Hillel Konaté",
+      "club": "ESTAC Troyes",
+      "pays": "France",
+      "nouvelle": "Convoqué en novembre 2026"
+    },
+    {
+      "joueur": "Kilian Nikièma",
+      "club": "ADO Den Haag",
+      "pays": "Pays-Bas",
+      "nouvelle": "Convoqué en novembre 2026"
+    }
+  ],
   "fasofoot": []
 }
